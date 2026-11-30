@@ -258,6 +258,11 @@ func _try_move(dir: Vector2) -> void:
 		load_map(current_floor)
 		render_tilemap()
 	elif target["kind"] == CellKind.PRINCESS:
+		$ED.show()
+		$ED/Win.show()
+		$ED/Fail.hide()
+		$ED/Credits.add_theme_color_override("font_color", $ED/Win/Label.get_theme_color("font_color"))
+		$ED/Credits/AnimationPlayer.play("rolling")
 		$Bgm.stop()
 		$Bgm.stream = preload("res://assets/Three Red Hearts - Princess Quest.ogg")
 		$Bgm.play()
@@ -300,6 +305,11 @@ func _combat(mx: int, my: int) -> void:
 		print("You were slain by the monster. (Game over placeholder)")
 		player["hp"] = 0
 		_player_sprite.hide()
+		$ED.show()
+		$ED/Win.hide()
+		$ED/Fail.show()
+		$ED/Credits.add_theme_color_override("font_color", $ED/Fail/Label.get_theme_color("font_color"))
+		$ED/Credits/AnimationPlayer.play("rolling")
 		$Bgm.stop()
 		$Bgm.stream = preload("res://assets/Three Red Hearts - Rumble at the Gates.ogg")
 		$Bgm.play()

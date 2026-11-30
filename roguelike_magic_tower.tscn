@@ -9,6 +9,43 @@
 [ext_resource type="Texture2D" uid="uid://bd73kgf8wnxcs" path="res://assets/boss.png" id="6_2b5yt"]
 [ext_resource type="Texture2D" uid="uid://nap2wqwikxkg" path="res://assets/princess.png" id="7_v7eqb"]
 
+[sub_resource type="Animation" id="Animation_v7eqb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:max_lines_visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0fyhm"]
+resource_name = "rolling"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:max_lines_visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 19),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 19]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5lac7"]
+_data = {
+&"RESET": SubResource("Animation_v7eqb"),
+&"rolling": SubResource("Animation_0fyhm")
+}
+
 [sub_resource type="TileMapPattern" id="TileMapPattern_2b5yt"]
 tile_data = PackedInt32Array(0, 6881280, 42)
 
@@ -12201,6 +12238,69 @@ script = ExtResource("1_waf45")
 offset_right = 864.0
 offset_bottom = 576.0
 color = Color(0, 0, 0, 1)
+
+[node name="ED" type="Control" parent="." unique_id=1947575582]
+visible = false
+z_index = 99
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Win" type="ColorRect" parent="ED" unique_id=266075720]
+layout_mode = 0
+offset_right = 864.0
+offset_bottom = 576.0
+color = Color(1, 1, 1, 0.6)
+
+[node name="Label" type="Label" parent="ED/Win" unique_id=936873592]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "You Win!"
+
+[node name="Fail" type="ColorRect" parent="ED" unique_id=126967491]
+layout_mode = 0
+offset_right = 864.0
+offset_bottom = 576.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="ED/Fail" unique_id=1643175790]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HP = 0
+Close the window and reopen to try Again."
+
+[node name="Credits" type="Label" parent="ED" unique_id=1997247222]
+layout_mode = 0
+offset_top = 73.0
+offset_right = 234.0
+offset_bottom = 604.0
+text = "Godot Rogue-like Magic Tower
+
+Direct:
+Snowy
+
+Program:
+Snowy
+
+Art:
+vurmux
+Way
+
+Music:
+Abstraction
+
+Sound Effects:
+JDWasabi
+
+Thank you for playing!"
+max_lines_visible = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ED/Credits" unique_id=1972226742]
+libraries/ = SubResource("AnimationLibrary_5lac7")
 
 [node name="Map" type="TileMapLayer" parent="." unique_id=1864562826]
 position = Vector2(48, 48)
